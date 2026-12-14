@@ -27,7 +27,9 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
-      - run: npx playwright install --with-deps chromium --only-shell
+      # The hosted Ubuntu image already supports Chrome. Avoid upgrading its
+      # system packages and downloading extra fonts on every run.
+      - run: npx playwright install chromium --only-shell
       - name: Run the isolated booth with synthetic cameras
         run: |
           mkdir -p .local/livekit
@@ -38,4 +40,4 @@ jobs:
           server=$!
           trap 'kill "$server" || true' EXIT
           curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:3000/ -o /dev/null
-          npm run e2e -- --grep-invert 'firefox|webkit|Firefox|WebKit|Edge|Chrome channel'
+          npm run e2e -- --grep-invert 'browser compatibility'
