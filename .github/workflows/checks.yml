@@ -1,0 +1,41 @@
+name: Checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium --only-shell
+      - name: Run the isolated booth with synthetic cameras
+        run: |
+          mkdir -p .local/livekit
+          curl -fsSL --retry 3 https://github.com/livekit/livekit/releases/download/v1.14.0/livekit_1.14.0_linux_amd64.tar.gz -o .local/server.tar.gz
+          echo "9e1e8fccab70d0b5c0c9a507e94d0935fa8aead7aeef9bb4140a1127a1af793b  .local/server.tar.gz" | sha256sum -c -
+          tar -xzf .local/server.tar.gz -C .local/livekit livekit-server
+          node scripts/local.mjs --production &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:3000/ -o /dev/null
+          npm run e2e -- --grep-invert 'firefox|webkit|Firefox|WebKit|Edge|Chrome channel'
