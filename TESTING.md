@@ -4,7 +4,7 @@
 
 | Environment | Verified result |
 | --- | --- |
-| Windows, Node 24.11.1 | Reproducible npm ci, TypeScript, ESLint, production Next.js build and 11 Vitest tests passed. npm audit reported zero published advisories at check time. ESLint 9 emitted a maintenance warning. |
+| Windows, Node 24.11.1 | Reproducible npm ci, TypeScript, ESLint, production Next.js build and 15 Vitest tests passed (11 unit checks and 4 API handler tests with isolated dependencies). npm audit reported zero published advisories at check time. ESLint 9 emitted a maintenance warning. |
 | Local LiveKit 1.14.0 | 8 Playwright tests passed. Chromium pair, Chromium + Firefox pair and unsupported Windows WebKit path. Simulated camera inputs, real WebRTC and reliable data. |
 | Installed browsers | Edge passed paired capture and responsive cases. Chrome passed paired capture, interruption and retry cases during refinement. These were targeted runs with isolated profiles. |
 | Cloud services | LiveKit room listing and Redis PING passed. Two separate Redis clients raced on a six-second record. Only one proof won, the same proof resumed and neither a resume nor a new claim extended the expiry. |
@@ -14,7 +14,19 @@ The final local Chromium run measured 1, 0, 0, 1 and 0 ms absolute differences b
 
 ## Production acceptance
 
-Cloud infrastructure configured. Public HTTPS verification is tracked separately from local results.
+[Production](https://half-half-chi.vercel.app/) was exercised on 14 December 2026 from Windows against [release 0230a89](https://github.com/svkhun/Polaroid/commit/0230a893bedf54a2f7b41ee382259820fe749fdb). [GitHub Actions](https://github.com/svkhun/Polaroid/actions/runs/49312863577) passed. Vercel reported Ready, sin1, branch main and the matching source SHA. The release verification and additional test files do not change the application.
+
+- A clean unauthenticated Chromium profile received HTTPS 200. The admission API returned HTTP 200 with private no-store caching. Its response matched the expected LiveKit endpoint and omitted provider and signing credentials. The JWT permitted camera publication, subscription and data with a maximum five-minute admission TTL and no room administration. A separate single-participant smoke check confirmed a room limit of two, one published camera and zero remaining participants after Leave.
+- The full eight-case browser suite passed on that public URL in about 2.3 minutes through managed Redis and LiveKit Cloud. Both the Chromium pair and the mixed Firefox pair reached the editor. The Chromium pair rejoined after a guest reload, rejected another browser, captured a single and a four-shot strip, saved a bilingual JPEG and a note, and produced byte-identical 1308 × 1535 PNG originals. A separate case recovered after a simulated signaling loss and failed first transfer.
+- The five observed absolute Chromium drawImage offsets were 15, 7, 2, 8 and 0 ms. The two contexts shared one Windows computer and one internet connection. Test-induced delays and errors do not establish real network reliability. Malformed invitations and an occupied seat were exercised on the public service. Signed expiry and upstream outages are exercised in isolation, without disabling cloud services or waiting two hours on a live link.
+- A desktop production navigation transferred 151,132 bytes of JavaScript, 145,076 of fonts, 6,813 of CSS and 31,116 for the optimized hero. The earlier local desktop image transfer was 83,832 bytes. Delivery and caching vary. Camera and studio code loads on demand.
+
+To repeat the browser suite against this deployment, use the following from PowerShell with the Playwright browsers installed. It creates temporary rooms and uses cloud quota. Keep results private. Never point it at someone else's site.
+
+```powershell
+$env:BOOTH_TEST_URL = "https://half-half-chi.vercel.app"
+try { npm run e2e } finally { Remove-Item Env:BOOTH_TEST_URL }
+```
 
 ## Reproduce on a Windows development machine
 
@@ -37,7 +49,7 @@ In a second PowerShell terminal at the repository root run `npm run e2e`. The te
 
 | Layer | What is checked |
 | --- | --- |
-| Vitest | Pass role scoping, invalid/expired entry, concurrent guest reservation, re-entry, rate limits, reversible readiness, shutter lock, packet schema, clock selection and expiry, calendar boundaries, crop and strip geometry, invalid JPEG inputs. |
+| Vitest | Pass role scoping, invalid/expired entry, concurrent guest reservation, re-entry, rate limits, reversible readiness, shutter lock, packet schema, clock selection and expiry, calendar boundaries, crop and strip geometry, invalid JPEG inputs, HTTP expiry, unavailable storage, missing settings, preview isolation and media outages. |
 | Chromium with local LiveKit | Independent browser contexts, real room and token API, private invite and third-seat refusal, video publishing, stable placement, readiness, switching and mirror controls, poses, sound state, cancellation, reload, competing shutters, local pixel capture, transfer, independent editing, retake, four separate exposures, leaving and track cleanup. |
 | Fault injection | Playwright interrupts guest signaling during the countdown. On a subsequent attempt the guest's first JPEG stream throws before transmission. Both participants must still receive prints through the retry. A separate case rejects a permission request before retrying with Chromium's simulated media device. |
 | Browser engines | A Chromium host and Playwright Firefox guest attempt an actual two-person local session. On an engine without camera or WebRTC APIs the compatibility case only verifies the entrance, print flip and unsupported-browser recovery. Windows WebKit is such an engine. |
@@ -66,7 +78,7 @@ The two camera fixtures are synthetic canvas streams, each containing a differen
 
 ## Release checklist
 
-- **Completed** — local automated checks, cloud credential configuration, Redis atomic admission and expiry, visual passes and synthetic export inspection.
+- **Completed** — GitHub publication, Actions, Vercel HTTPS, cloud browser integration, local automated checks, cloud credential configuration, Redis atomic admission and expiry, visual passes and synthetic export inspection.
 - **Failed and fixed** — ticket persistence during retry, stale seat recovery after missing state, camera choice on retake, repeated share encoding and countdown visibility.
 - **External authentication, missing credentials and owner authorization** — no outstanding setup action for the configured services.
 - **Physical verification required** — the checklist above, actual permission indicators, camera switching, keyboard, native share targets and two independent networks.

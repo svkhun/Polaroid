@@ -2,6 +2,8 @@
 
 Two places. One moment. A private, camera-only booth for two browsers. Take one square shot or a four-cut strip, then make a separate print on each device.
 
+**[Open the live booth](https://half-half-chi.vercel.app/)**
+
 [Source on GitHub](https://github.com/svkhun/Polaroid) · [Deployment and operations](DEPLOYMENT.md) · [Tests and Thai device checklist](TESTING.md)
 
 ![Entrance on desktop](docs/examples/entrance-1440.webp)

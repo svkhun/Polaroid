@@ -2,7 +2,7 @@
 
 ## Production
 
-[GitHub](https://github.com/svkhun/Polaroid) → [Vercel half-half](https://vercel.com/sivakorn/half-half). Use the repository root, Next.js preset, Node 24.x, npm ci, npm run build, default output and branch main. [vercel.json](vercel.json) selects Singapore (sin1) for the Node function near the Redis primary. Static assets use Vercel’s CDN. Vercel provides the public HTTPS alias. There is no local service dependency in production.
+[Public HTTPS booth](https://half-half-chi.vercel.app/) · [GitHub](https://github.com/svkhun/Polaroid) → [Vercel half-half](https://vercel.com/sivakorn/half-half). Use the repository root, Next.js preset, Node 24.x, npm ci, npm run build, default output and branch main. [vercel.json](vercel.json) selects Singapore (sin1) for the Node function near the Redis primary. Static assets use Vercel’s CDN. Vercel provides the public HTTPS alias. There is no local service dependency in production.
 
 The [LiveKit console](https://cloud.livekit.io/) project half-half uses Build. Only WebRTC camera video, control packets and targeted image files are needed. Leave recording, egress and agent workloads off. The project’s US analytics region concerns metadata. Media connections use LiveKit Cloud routing. [Network requirements](https://docs.livekit.io/deploy/admin/firewall/) cover secure signaling, ICE and fallback connectivity. A specific relay path cannot be inferred from connecting two local browsers.
 
