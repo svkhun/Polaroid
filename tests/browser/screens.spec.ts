@@ -4,6 +4,13 @@ test("entrance, invalid invite and responsive sizes", async ({ page }) => {
   mkdirSync("docs/screens", { recursive: true });
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
+  const front = page.locator(".sample .front");
+  await expect(front).toHaveText("");
+  await expect(front.locator(".heart")).toBeVisible();
+  await expect(front.locator("img")).not.toHaveAttribute(
+    "alt",
+    /Kamakura|Tokyo/i,
+  );
   for (const [width, height] of [
     [1440, 900],
     [320, 568],

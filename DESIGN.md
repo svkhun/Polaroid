@@ -47,7 +47,7 @@ Scores are design judgments from 1 to 5, not results of a user study.
 
 **Analog Love Letter** places a single joined photograph on warm paper with an ink note. **Midnight Photobooth** would surround a monochrome exposure with charcoal, film numbers and a red release. That treatment suits editing in low light but makes the arrival feel less personal. **The Distance Club** would break the headline across two independently scrolling columns of contact sheets. Its asymmetry loses the seam on small screens and consumes the space needed for one clear next action.
 
-I chose Analog Love Letter. The entrance is built around an [original generated diptych](docs/photography.md). The handwritten city pair, drawn heart, changing missing seat and the two tabs receiving the same exposure are specific to this product. All controls, icon compositions, paper treatment, shutter, pose paths and print geometry are implemented here. Lucide supplies utility icons. No external reference art ships.
+I chose Analog Love Letter. The entrance is built around an [original generated diptych](docs/photography.md). A single hand-drawn heart sits beneath the seam, leaving the rest of the caption area blank. All controls, icon compositions, paper treatment, shutter, pose paths and print geometry are implemented here. Lucide supplies utility icons. No external reference art ships.
 
 ## System
 
@@ -68,7 +68,7 @@ Physical touch ergonomics, real front-camera crops, native share sheets, screen 
 
 ## Launch review
 
-1. **Photography.** The paired photograph and handwritten place names carry the entrance. Kept the paper, tape and two-line serif composition. Added responsive image sizing and preload. Replaced the numerical room prefix with the format and the viewer’s side. Framing marks appear only on an empty half. Compare [waiting before](docs/examples/before-waiting.webp) and [waiting after](docs/examples/waiting.webp).
+1. **Photography.** The paired photograph and centered heart carry the entrance. Kept the paper, tape and two-line serif composition. Added responsive image sizing and preload. Replaced the numerical room prefix with the format and the viewer’s side. Framing marks appear only on an empty half. Compare [waiting before](docs/examples/before-waiting.webp) and [waiting after](docs/examples/waiting.webp).
 2. **Reading and touch.** Checked the entrance at eight widths plus landscape. Increased the invitation field to 16 px, maintained 44 px control targets and provided a fallback if native sharing fails. Reviewed the [mobile finder](docs/examples/live-mobile.webp), [landscape](docs/examples/landscape.webp) and [studio](docs/examples/studio-mobile.webp).
 3. **Shutter and print.** The old countdown faded against the faces. A thin circular mark, more persistent white numbers and less scaling improve contrast. Reserved the shutter row height during cancellation. Reduced development glare, distinguished preparation, export and back-of-print states and kept the sharing control in place during edits. Compare [countdown before](docs/examples/before-countdown.webp) and [countdown after](docs/examples/countdown.webp). The [finished print](docs/examples/edited.webp) has no controls or guide overlays.
 

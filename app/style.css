@@ -318,13 +318,11 @@ h1 em {
   display: block;
   object-fit: cover;
 }
-.writing {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 23%;
-  font: 400 8.2cqw/1 var(--hand);
-  gap: 5%;
+.front {
+  display: grid;
+  grid-template: auto 1fr / minmax(0, 1fr);
+  place-items: center;
+  padding-bottom: 0;
 }
 .heart {
   display: inline-block;

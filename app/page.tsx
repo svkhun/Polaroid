@@ -36,18 +36,14 @@ function Sample() {
   return (
     <div className="printArea">
       <div className={"sample" + (flipped ? " turned" : "")}>
-        <span className="face paper">
+        <span className="face paper front">
           <Image
             src={samplePhoto}
-            alt="Two hands form a heart where the blue sky over Kamakura meets a Tokyo sunset"
+            alt="Two hands form a heart where a blue coastal sky meets a city sunset"
             sizes="(max-width: 720px) 60vw, (max-width: 1100px) 42vw, 430px"
             preload
           />
-          <span className="writing">
-            <span>Kamakura</span>
-            <Heart />
-            <span>Tokyo</span>
-          </span>
+          <Heart />
         </span>
         <span className="face paper reverse">
           <Logo />
