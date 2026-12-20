@@ -2,7 +2,7 @@
 
 Each browser holds one edge of a square photograph. The entrance shows the outcome first. Two different skies and one hand from each side make a heart at the join. The slash in the wordmark, the dark reserved half, the optional hand guide and the final unbroken image carry the same idea.
 
-![Finished entrance](docs/examples/entrance-1440.webp)
+![Finished entrance](docs/examples/entrance-hands.webp)
 
 ## Research log
 

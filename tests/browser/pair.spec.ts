@@ -127,6 +127,8 @@ test("private pair, WebRTC, cancellation, capture, editing, export, retake and s
     await btn(a, "Turn on camera").click();
     await expect(a.locator(".on")).toHaveCount(1);
     await a.waitForTimeout(650);
+    const waiting = await a.locator(".finder").boundingBox();
+    expect(waiting?.width).toBeGreaterThanOrEqual(650);
     await snap(a, "waiting");
     await btn(a, "Invite your person").click();
     const link = await a.getByLabel("Invitation link").inputValue();
@@ -160,6 +162,9 @@ test("private pair, WebRTC, cancellation, capture, editing, export, retake and s
     await btn(b, "Pose guides").click();
     await btn(b, "Make a heart at the seam").click();
     await expect(a.locator(".guide")).toBeVisible();
+    expect((await a.locator(".finder").boundingBox())?.width).toBe(
+      waiting?.width,
+    );
     await snap(a, "live");
     await snap(b, "live-mobile");
     for (const [width, height] of [
@@ -168,13 +173,21 @@ test("private pair, WebRTC, cancellation, capture, editing, export, retake and s
       [430, 932],
       [768, 1024],
       [1024, 768],
+      [1366, 768],
+      [1920, 1080],
+      [568, 320],
       [844, 390],
       [390, 844],
     ]) {
       await b.setViewportSize({ width, height });
+      const finder = await b.locator(".finder").boundingBox();
+      expect(finder?.width).toBe(finder?.height);
+      if (width === 390) expect(finder?.width).toBeGreaterThanOrEqual(360);
       expect(
         await b.evaluate(() => document.documentElement.scrollWidth),
       ).toBeLessThanOrEqual(width);
+      await expect(btn(b, "Take photo")).toBeInViewport({ ratio: 1 });
+      await expect(btn(b, "Settings")).toBeInViewport({ ratio: 1 });
       if (width === 844) await snap(b, "landscape");
     }
     await btn(a, "Roulette").click();
@@ -529,8 +542,7 @@ test("background, device interruption, delayed signaling and departure during co
       ) {
         if (!this.ordered) return Reflect.apply(send, this, [data]);
         setTimeout(() => {
-          if (this.readyState === "open")
-            Reflect.apply(send, this, [data]);
+          if (this.readyState === "open") Reflect.apply(send, this, [data]);
         }, 90);
       };
     });

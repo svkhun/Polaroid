@@ -6,9 +6,9 @@ Two places. One moment. A private, camera-only booth for two browsers. Take one 
 
 [Source on GitHub](https://github.com/svkhun/Polaroid) · [Deployment and operations](DEPLOYMENT.md) · [Tests and Thai device checklist](TESTING.md)
 
-![Entrance on desktop](docs/examples/entrance-1440.webp)
+![A sample print with two hands forming a heart](docs/examples/entrance-hands.webp)
 
-![Paired cameras](docs/examples/live.webp)
+![Two simulated cameras meeting in the square viewfinder](docs/examples/booth-hands.webp)
 
 Built with Next.js App Router, React and TypeScript. LiveKit carries WebRTC video and reliable data, regional Upstash Redis holds temporary reservations, and Canvas renders each print in the browser. All examples use a [generated photograph](docs/photography.md) and synthetic inputs.
 

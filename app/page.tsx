@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import dynamic from "next/dynamic";
+import samplePhoto from "@/public/meet.webp";
 import {
   ArrowRight,
   Camera,
@@ -37,10 +38,8 @@ function Sample() {
       <div className={"sample" + (flipped ? " turned" : "")}>
         <span className="face paper">
           <Image
-            src="/meet.webp"
-            width="1254"
-            height="1254"
-            alt="A couple on different shores making a heart across the middle of their photo"
+            src={samplePhoto}
+            alt="Two hands form a heart where the blue sky over Kamakura meets a Tokyo sunset"
             sizes="(max-width: 720px) 60vw, (max-width: 1100px) 42vw, 430px"
             preload
           />
